@@ -3679,17 +3679,14 @@ struct ActivationComponent::Impl : public juce::ChangeListener,
         constexpr int minPanelW = 320, minPanelH = 420, minMargin = 16;
         const int hMargin = juce::jlimit(16, 48, b.getWidth() / 12);
         const int vMargin = juce::jlimit(16, 48, b.getHeight() / 12);
-        const int panelW = juce::jlimit(minPanelW, 600, b.getWidth() - hMargin * 2);
-        const int panelH = juce::jlimit(minPanelH, 660, b.getHeight() - vMargin * 2);
+        const int panelW = juce::jlimit(minPanelW, 500, b.getWidth() - hMargin * 2);
+        const int panelH = juce::jlimit(minPanelH, 500, b.getHeight() - vMargin * 2);
 
         // When the host is smaller than the modal's minimum footprint, scale the
         // whole modal down to fit rather than clipping the panel.
         const int needW = panelW + minMargin * 2;
         const int needH = panelH + minMargin * 2;
-        // Cap the visible panel while preserving the full layout of each screen.
-        constexpr float maxPanelSize = 500.0f;
-        const float sizeCap = juce::jmin(1.0f, maxPanelSize / panelW, maxPanelSize / panelH);
-        fitScale_ = juce::jmin(sizeCap, (float) b.getWidth() / (float) needW,
+        fitScale_ = juce::jmin(1.0f, (float) b.getWidth() / (float) needW,
                                (float) b.getHeight() / (float) needH);
 
         panelBounds = Rectangle<int>(0, 0, panelW, panelH)
