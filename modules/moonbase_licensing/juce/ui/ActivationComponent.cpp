@@ -684,7 +684,7 @@ public:
             offline = std::make_unique<LinkButton>(
                 l, cfg.activateOfflineText(), l.palette.textSecondary,
                 icons::fromStroke(icons::offlineGlobe, l.palette.textSecondary, 1.7f),
-                Justification::left);
+                Justification::centred);
             offline->onClick = [this] { controller.showOffline(); };
             addAndMakeVisible(*offline);
         }
@@ -696,8 +696,17 @@ public:
     {
         const auto& cfg = controller.config();
         auto r = getLocalBounds();
-        drawBrand(g, lnf, cfg.logo.get(), r.removeFromTop(40), cfg.resolvedProductName(), cfg.resolvedManufacturerName(),
-                  38.0f, 17.0f);
+        constexpr float logoSize = 38.0f;
+        constexpr float titleSize = 17.0f;
+        const auto product = cfg.resolvedProductName();
+        const auto manufacturer = cfg.resolvedManufacturerName();
+        const auto textWidth = juce::jmax(compat::stringWidth(lnf.heading(titleSize), product),
+                                         compat::stringWidth(lnf.body(11.5f), manufacturer));
+        const int brandWidth = (int) std::ceil(logoSize + 13.0f + textWidth);
+        const auto brandRow = r.removeFromTop(40);
+        drawBrand(g, lnf, cfg.logo.get(), brandRow.withSizeKeepingCentre(
+                      juce::jmin(brandWidth, brandRow.getWidth()), brandRow.getHeight()),
+                  product, manufacturer, logoSize, titleSize);
         r.removeFromTop(24);
 
         // Locked after having a license: say why instead of the first-run copy.
@@ -727,10 +736,10 @@ public:
         auto r = getLocalBounds();
         r.removeFromTop(40 + 24 + 34 + 8 + 46 + 22);
         const int bw = juce::jmin(r.getWidth(), 360);
-        activate->setBounds(r.removeFromTop(46).withWidth(bw));
+        activate->setBounds(r.removeFromTop(46).withSizeKeepingCentre(bw, 46));
         r.removeFromTop(24);
         if (offline)
-            offline->setBounds(r.removeFromTop(20).withWidth(juce::jmin(bw, 280)));
+            offline->setBounds(r.removeFromTop(20).withSizeKeepingCentre(juce::jmin(bw, 280), 20));
     }
 
 private:
