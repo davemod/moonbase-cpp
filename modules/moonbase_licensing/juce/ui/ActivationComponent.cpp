@@ -695,7 +695,7 @@ public:
     void paint(Graphics& g) override
     {
         const auto& cfg = controller.config();
-        auto r = welcomeContentBounds();
+        auto r = getLocalBounds();
         constexpr float logoSize = 38.0f;
         constexpr float titleSize = 17.0f;
         const auto product = cfg.resolvedProductName();
@@ -733,27 +733,16 @@ public:
 
     void resized() override
     {
-        auto r = welcomeContentBounds();
-        r.removeFromTop(activateTop);
+        auto r = getLocalBounds();
+        r.removeFromTop(40 + 24 + 34 + 8 + 46 + 22);
         const int bw = juce::jmin(r.getWidth(), 360);
-        activate->setBounds(r.removeFromTop(activateHeight).withSizeKeepingCentre(bw, activateHeight));
+        activate->setBounds(r.removeFromTop(46).withSizeKeepingCentre(bw, 46));
         r.removeFromTop(24);
         if (offline)
             offline->setBounds(r.removeFromTop(20).withSizeKeepingCentre(juce::jmin(bw, 280), 20));
     }
 
 private:
-    static constexpr int activateTop = 40 + 24 + 34 + 8 + 46 + 22;
-    static constexpr int activateHeight = 46;
-
-    Rectangle<int> welcomeContentBounds() const
-    {
-        const auto bounds = getLocalBounds();
-        // The layout reserves 44 pixels below this view when the badge is shown.
-        const int panelCentreY = bounds.getCentreY() + (controller.config().showMoonbaseBadge ? 22 : 0);
-        return bounds.translated(0, panelCentreY - activateTop - activateHeight / 2);
-    }
-
     std::unique_ptr<StyledButton> activate;
     std::unique_ptr<LinkButton> offline;
 };
