@@ -3686,7 +3686,10 @@ struct ActivationComponent::Impl : public juce::ChangeListener,
         // whole modal down to fit rather than clipping the panel.
         const int needW = panelW + minMargin * 2;
         const int needH = panelH + minMargin * 2;
-        fitScale_ = juce::jmin(1.0f, (float) b.getWidth() / (float) needW,
+        // Cap the visible panel while preserving the full layout of each screen.
+        constexpr float maxPanelSize = 500.0f;
+        const float sizeCap = juce::jmin(1.0f, maxPanelSize / panelW, maxPanelSize / panelH);
+        fitScale_ = juce::jmin(sizeCap, (float) b.getWidth() / (float) needW,
                                (float) b.getHeight() / (float) needH);
 
         panelBounds = Rectangle<int>(0, 0, panelW, panelH)
