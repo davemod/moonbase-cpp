@@ -707,13 +707,13 @@ public:
         g.setColour(lnf.palette.textPrimary);
         g.setFont(lnf.heading(27.0f));
         g.drawFittedText(explain ? cfg.lockTitleText(reason) : cfg.welcomeTitleText(), r.removeFromTop(34),
-                         Justification::topLeft, 1);
+                         Justification::horizontallyCentred | Justification::top, 1);
         r.removeFromTop(8);
 
         g.setColour(lnf.palette.textSecondary);
         g.setFont(lnf.body(14.0f));
         g.drawFittedText(explain ? cfg.lockBodyText(reason) : cfg.welcomeBodyText(), r.removeFromTop(46),
-                         Justification::topLeft, 3, 1.0f);
+                         Justification::horizontallyCentred | Justification::top, 3, 1.0f);
 
         // Surface activation errors here (the Error screen reuses this view).
         if (controller.statusMessage().isNotEmpty())
